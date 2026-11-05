@@ -1,7 +1,7 @@
-using MauiSkillTester.Services;
-using MauiSkillTester.ViewModels;
+using Services;
+using ViewModels;
 
-namespace MauiSkillTester
+namespace Views
 {
 	public partial class MainPage : ContentPage
 	{

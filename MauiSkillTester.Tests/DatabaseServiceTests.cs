@@ -1,5 +1,5 @@
-using MauiSkillTester.Models;
-using MauiSkillTester.Services;
+using Models;
+using Services;
 using SQLite;
 
 namespace MauiSkillTester.Tests;

@@ -1,9 +1,9 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
-using MauiSkillTester.Models;
-using MauiSkillTester.Services;
+using Models;
+using Services;
 
-namespace MauiSkillTester.ViewModels;
+namespace ViewModels;
 
 public class MainViewModel : BaseViewModel
 {
@@ -212,7 +212,7 @@ public class MainViewModel : BaseViewModel
     #endregion
 
     #region פקודות (Commands)
-
+    
     public ICommand LoadDataCommand { get; }
     public ICommand AddPlaylistCommand { get; }
     public ICommand DeletePlaylistCommand { get; }
@@ -441,34 +441,34 @@ public class MainViewModel : BaseViewModel
 
     #endregion
 
-    #region עוזרי הודעות (Dialog Helpers)
+    //#region עוזרי הודעות (Dialog Helpers)
 
-    private static async Task ShowAlertAsync(string title, string message, string cancel)
-    {
-        if (Shell.Current != null)
-        {
-            await Shell.Current.DisplayAlertAsync(title, message, cancel);
-        }
-        else if (Application.Current?.Windows.Count > 0 && Application.Current.Windows[0].Page != null)
-        {
-            await Application.Current.Windows[0].Page!.DisplayAlertAsync(title, message, cancel);
-        }
-    }
+    //private static async Task ShowAlertAsync(string title, string message, string cancel)
+    //{
+    //    if (Shell.Current != null)
+    //    {
+    //        await Shell.Current.DisplayAlertAsync(title, message, cancel);
+    //    }
+    //    else if (Application.Current?.Windows.Count > 0 && Application.Current.Windows[0].Page != null)
+    //    {
+    //        await Application.Current.Windows[0].Page!.DisplayAlertAsync(title, message, cancel);
+    //    }
+    //}
 
-    private static async Task<bool> ShowConfirmAsync(string title, string message, string accept, string cancel)
-    {
-        if (Shell.Current != null)
-        {
-            return await Shell.Current.DisplayAlertAsync(title, message, accept, cancel);
-        }
-        if (Application.Current?.Windows.Count > 0 && Application.Current.Windows[0].Page != null)
-        {
-            return await Application.Current.Windows[0].Page!.DisplayAlertAsync(title, message, accept, cancel);
-        }
-        return true;
-    }
+    //private static async Task<bool> ShowConfirmAsync(string title, string message, string accept, string cancel)
+    //{
+    //    if (Shell.Current != null)
+    //    {
+    //        return await Shell.Current.DisplayAlertAsync(title, message, accept, cancel);
+    //    }
+    //    if (Application.Current?.Windows.Count > 0 && Application.Current.Windows[0].Page != null)
+    //    {
+    //        return await Application.Current.Windows[0].Page!.DisplayAlertAsync(title, message, accept, cancel);
+    //    }
+    //    return true;
+    //}
 
-    #endregion
+    //#endregion
 
 }
 

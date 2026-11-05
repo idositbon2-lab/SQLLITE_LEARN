@@ -1,4 +1,4 @@
-namespace MauiSkillTester.Models;
+namespace Models;
 
 /// <summary>
 /// אפשרויות מיון עבור רשימת הסרטונים ב-SQL

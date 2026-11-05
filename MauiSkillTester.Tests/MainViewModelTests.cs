@@ -1,6 +1,6 @@
-using MauiSkillTester.Models;
-using MauiSkillTester.Services;
-using MauiSkillTester.ViewModels;
+using Models;
+using Services;
+using ViewModels;
 
 namespace MauiSkillTester.Tests;
 

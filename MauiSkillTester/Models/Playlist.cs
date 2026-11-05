@@ -1,6 +1,6 @@
 using SQLite;
 
-namespace MauiSkillTester.Models;
+namespace Models;
 
 /// <summary>
 /// מייצג פלייליסט / קטגוריה של סרטונים במסד הנתונים SQLite

@@ -1,7 +1,8 @@
 using SQLite;
-using MauiSkillTester.Models;
+using Models;
+using MauiSkillTester;
 
-namespace MauiSkillTester.Services;
+namespace Services;
 
 /// <summary>
 /// מימוש שירות בסיס הנתונים SQLite באמצעות SQLiteAsyncConnection
@@ -45,6 +46,10 @@ public class SQLiteDatabaseService : IDatabaseService
         // יצירת טבלאות לפי המודלים
         await _connection.CreateTableAsync<Playlist>();
         await _connection.CreateTableAsync<VideoItem>();
+
+
+        // שלב 4א: יצירת טבלת משתמשים (Users) במסד הנתונים אם לא קיימת
+        await _connection.CreateTableAsync<User>();
 
         // זריעת נתוני דוגמה ראשוניים אם בסיס הנתונים ריק
         await SeedInitialDataAsync();
@@ -114,7 +119,92 @@ public class SQLiteDatabaseService : IDatabaseService
             await _connection.InsertAsync(video2);
             await _connection.InsertAsync(video3);
         }
+        // שלב 4ב: יצירת משתמש מנהל ראשוני אם אין משתמשים קיימים 
+        var count = await _connection.Table<User>().CountAsync();
+        if (count == 0)
+        {
+            await _connection.InsertAsync(new User
+            {
+                Username = "admin",
+                Password = "123", // בפרויקט אמיתי נצפין, לסטודנטים זה מספיק
+                Email = "admin@playlist.com",
+                Role = "Admin"
+            });
+        }
     }
+
+    #region פעולות משתמש (Users Login / Register)
+    // שלב 5: הוספת פונקציות CRUD עבור משתמשים (Users CRUD login q register)
+    // שליפת משתמש לפי שם משתמש (עבור ה-Login)
+    public async Task<User> GetUserAsync(string username)
+    {
+        await InitializeAsync();
+        return await _connection!.Table<User>()
+                              .Where(u => u.Username.ToLower() == username.ToLower())
+                              .FirstOrDefaultAsync();
+    }
+
+    public async Task<User> ValidateUserAsync(string username, string password)
+    {
+        await InitializeAsync();
+
+        // מסד הנתונים מחפש שורה שבה גם השם וגם הסיסמה תואמים במדויק
+        return await _connection!.Table<User>()
+                                 .Where(u => u.Username.ToLower() == username.ToLower()
+                                          && u.Password == password)
+                                 .FirstOrDefaultAsync();
+    }
+    // בדיקה האם שם המשתמש כבר קיים במערכת (למניעת כפילויות)
+    public async Task<bool> DoesUserExistAsync(string username)
+    {
+        await InitializeAsync();
+
+        // סופר כמה משתמשים קיימים עם השם הזה (0 או 1)
+        var count = await _connection!.Table<User>()
+                                      .Where(u => u.Username.ToLower() == username.ToLower())
+                                      .CountAsync();
+
+        // אם נמצאה שורה אחת או יותר, מחזיר true (המשתמש קיים)
+        return count > 0;
+    }
+
+
+    // תיקון: פונקציית רישום משתמש חדש עם בדיקה אם שם המשתמש תפוס
+    //// רישום משתמש חדש (כולל בדיקה ששם המשתמש אינו תפוס)
+    //public async Task<bool> RegisterUserAsync(User user)
+    //{
+    //    await InitializeAsync();
+
+    //    // בדיקה מקדימה ב-LINQ למניעת קריסת האפליקציה בגלל אילוץ ה-[Unique]
+    //    var existingUser = await GetUserAsync(user.Username);
+    //    if (existingUser != null)
+    //    {
+    //        return false; // שם המשתמש כבר קיים
+    //    }
+
+    //    var result = await _connection!.InsertAsync(user);
+    //    return result > 0;
+    //}
+
+    public async Task<bool> RegisterUserAsync(User user)
+    {
+        await InitializeAsync();
+
+        // שימוש במתודה הבוליאנית החדשה לקריאות מקסימלית
+        bool exists = await DoesUserExistAsync(user.Username);
+        if (exists)
+        {
+            return false; // שם המשתמש תפוס, הרישום נכשל
+        }
+
+        // אם השם פנוי - נשמור את המשתמש החדש
+        var result = await _connection!.InsertAsync(user);
+        return result > 0;
+    }
+
+
+
+    #endregion
 
     #region פעולות פלייליסטים (Playlists CRUD)
 

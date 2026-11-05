@@ -1,6 +1,6 @@
-using MauiSkillTester.Models;
+using Models;
 
-namespace MauiSkillTester.Services;
+namespace Services;
 
 /// <summary>
 /// חוזה שירות בסיס הנתונים לביצוע פעולות CRUD אסינכרוניות
@@ -33,4 +33,17 @@ public interface IDatabaseService
         string? searchQuery = null,
         bool onlyUnwatched = false,
         VideoSortOption sortBy = VideoSortOption.NewestFirst);
+
+
+    // שלב 3 הגדרה בממשק למשתמשים (User Management)
+
+    Task<User> GetUserAsync(string username);
+    Task<bool> RegisterUserAsync(User user);
+
+    //  נגדיר מתודה שמחזירה משתמש רק אם הפרטים תואמים
+    Task<User> ValidateUserAsync(string username, string password);
+
+    // מתודה ייעודית לבדיקה האם שם משתמש כבר תפוס במערכת
+    Task<bool> DoesUserExistAsync(string username);
+
 }

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ViewModels"
+             xmlns:models="clr-namespace:Models"
+             x:Class="Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Title="{Binding Title}"
+             FlowDirection="RightToLeft"
+             Shell.FlyoutBehavior="Disabled">
+
+    <Grid Padding="20">
+        <Border StrokeShape="RoundRectangle 12"
+                StrokeThickness="1"
+                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray900}}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}"
+                VerticalOptions="Center"
+                MaximumWidthRequest="400"
+                Padding="25">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.1" />
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="15">
+
+                <Label Text="שלום! שמחים שחזרת" 
+                       FontSize="22" 
+                       FontAttributes="Bold" 
+                       HorizontalTextAlignment="Center" 
+                       Margin="0,0,0,15"/>
+
+                <!-- קלט שם משתמש -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="שם משתמש" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                    <Entry Text="{Binding Username, Mode=TwoWay}" 
+                           Placeholder="הזן שם משתמש..."
+                           HeightRequest="45" />
+                </VerticalStackLayout>
+
+                <!-- קלט סיסמה -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="סיסמה" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                    <Entry Text="{Binding Password, Mode=TwoWay}" 
+                           Placeholder="הזן סיסמה..."
+                           IsPassword="True"
+                           HeightRequest="45" />
+                </VerticalStackLayout>
+
+                <!-- חיווי טעינה -->
+                <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                                   IsVisible="{Binding IsBusy}" 
+                                   Color="{StaticResource Primary}"
+                                   HeightRequest="30" />
+
+                <!-- כפתור פעולה ראשי המחובר ל-ViewModel -->
+                <Button Text="התחבר" 
+                        Command="{Binding LoginCommand}" 
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="48"
+                        Margin="0,15,0,0" />
+
+                <!-- מעבר מהיר להרשמה -->
+                <Button Text="אין לך חשבון עדיין? לחץ כאן להרשמה" 
+                        Command="{Binding NavigateToRegisterCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Primary}"
+                        FontSize="13" />
+
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>
+    
+    

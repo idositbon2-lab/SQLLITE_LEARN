@@ -1,6 +1,6 @@
 using SQLite;
 
-namespace MauiSkillTester.Models;
+namespace Models;
 
 /// <summary>
 /// מייצג סרטון וידאו בודד המקושר לפלייליסט (קשר 1-לרבים)

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ViewModels"
+             xmlns:models="clr-namespace:Models"
+             x:Class="Views.WelcomePage"
+             x:DataType="vm:WelcomeViewModel"
+             Title="ברוכים הבאים"
+             FlowDirection="RightToLeft">
+
+    <Grid Padding="20">
+        <Border StrokeShape="RoundRectangle 12"
+                StrokeThickness="1"
+                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray900}}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                MaximumWidthRequest="400"
+                Padding="30">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.1" />
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="25" HorizontalOptions="Fill">
+
+                <!-- תמונת הבוט המובנית של MAUI כאלמנט עיצובי -->
+                <Image Source="dotnet_bot.png"
+                       HeightRequest="140"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,10"/>
+
+                <Label Text="אפליקציית הפלייליסט שלי"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"
+                       TextColor="{StaticResource Primary}"/>
+
+                <Label Text="נא לבחור באחת האפשרויות הבאות כדי להמשיך לפלייליסטים שלך:"
+                       FontSize="14"
+                       HorizontalTextAlignment="Center"
+                       TextColor="{StaticResource Gray500}"/>
+
+                <!-- כפתור כניסה למערכת המפעיל את אירוע הלחיצה בקוד ביהיינד -->
+                <!--Clicked="OnLoginClicked"-->
+                <Button Text="כניסה למערכת"
+                       
+                    Clicked="OnLoginClicked"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="48"
+                        Margin="0,10,0,0" />
+
+                <!-- כפתור הרשמה למערכת המפעיל את אירוע הלחיצה בקוד ביהיינד -->
+                <Button Text="יצירת חשבון חדש"
+                        Command="{Binding NavigateToRegisterCommand}"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="48"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Primary}"
+                        BorderColor="{StaticResource Primary}"
+                        BorderWidth="1" />
+
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+
+</ContentPage>

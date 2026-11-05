@@ -1,4 +1,4 @@
-namespace MauiSkillTester.Models;
+namespace Models;
 
 /// <summary>
 /// מודל נתונים (DTO) המרכז סטטיסטיקות מחושבות עבור פלייליסט מסוים

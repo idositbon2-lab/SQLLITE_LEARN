@@ -3,8 +3,9 @@ using Microsoft.Maui.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using SQLitePCL;
-using MauiSkillTester.Services;
-using MauiSkillTester.ViewModels;
+using Services;
+using Views;
+using ViewModels;
 
 namespace MauiSkillTester;
 
