@@ -1,27 +1,21 @@
-﻿using SQLite;
+using SQLite;
 
-namespace Models
+namespace Models;
+
+[Table("Users")]
+public class User
 {
-    // שלב 1 : יצירת מודל נתונים עבור משתמשים, כולל תכונות בסיסיות כמו שם משתמש, סיסמה, דוא"ל ותפקיד.
+    [PrimaryKey, AutoIncrement, Column("UserId")]
+    public int Id { get; set; }
 
-    [Table("Users")]
-    public class User
-    {
-        [PrimaryKey, AutoIncrement]
-        public int Id { get; set; }
+    [Unique, NotNull, Collation("NOCASE")]
+    public string Username { get; set; } = string.Empty;
 
-        [Unique, NotNull]
-        public string Username { get; set; } = string.Empty;
+    [NotNull, Column("UserPassword")]
+    public string Password { get; set; } = string.Empty;
 
-        [NotNull]
-        public string Password { get; set; } = string.Empty;
+    [NotNull, Column("UserRole")]
+    public string Role { get; set; } = "Customer";
 
-        [NotNull]
-        public string Email { get; set; } = string.Empty;
-
-        // הגדרת תפקיד המשתמש: "Admin" או "Customer"
-        [NotNull]
-        public string Role { get; set; } = "Customer";
-
-    }
+    public string Email { get; set; } = string.Empty;
 }

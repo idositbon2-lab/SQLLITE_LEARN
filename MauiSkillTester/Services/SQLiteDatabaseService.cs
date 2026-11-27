@@ -10,6 +10,7 @@ namespace Services;
 public class SQLiteDatabaseService : IDatabaseService
 {
     private SQLiteAsyncConnection? _connection;
+    private readonly SemaphoreSlim _initializeGate = new(1);
     private readonly string _databasePath;
     private readonly SQLiteOpenFlags _flags;
 
@@ -34,25 +35,53 @@ public class SQLiteDatabaseService : IDatabaseService
     /// </summary>
     public async Task InitializeAsync()
     {
-        if (_connection != null)
-            return;
+        await _initializeGate.WaitAsync();
+        try
+        {
+            if (_connection != null)
+                return;
 
-        // אתחול ספקי SQLite הנייטיביים
-        // SQLitePCL.Batte
+            _connection = new SQLiteAsyncConnection(_databasePath, _flags);
+            await _connection.CreateTableAsync<Playlist>();
+            await _connection.CreateTableAsync<VideoItem>();
+            await _connection.RunInTransactionAsync(db =>
+            {
+                var columns = db.GetTableInfo("Users");
+                bool migrate = columns.Any(column => column.Name == "Id");
+                if (migrate)
+                    db.Execute("ALTER TABLE Users RENAME TO UsersLegacy");
 
-        // יצירת החיבור האסינכרוני עם הנתיב והדגלים המוגדרים
-        _connection = new SQLiteAsyncConnection(_databasePath, _flags);
+                db.Execute("""
+                    CREATE TABLE IF NOT EXISTS Users (
+                        UserId INTEGER PRIMARY KEY AUTOINCREMENT,
+                        Username TEXT NOT NULL COLLATE NOCASE UNIQUE,
+                        UserPassword TEXT NOT NULL,
+                        UserRole TEXT NOT NULL DEFAULT 'Customer' CHECK (UserRole IN ('Admin', 'Customer')),
+                        Email TEXT NOT NULL DEFAULT ''
+                    )
+                    """);
 
-        // יצירת טבלאות לפי המודלים
-        await _connection.CreateTableAsync<Playlist>();
-        await _connection.CreateTableAsync<VideoItem>();
+                if (migrate)
+                {
+                    db.Execute("""
+                        INSERT INTO Users (UserId, Username, UserPassword, UserRole, Email)
+                        SELECT Id, Username, Password, Role, Email FROM UsersLegacy
+                        """);
+                    db.Execute("DROP TABLE UsersLegacy");
+                }
+            });
 
-
-        // שלב 4א: יצירת טבלת משתמשים (Users) במסד הנתונים אם לא קיימת
-        await _connection.CreateTableAsync<User>();
-
-        // זריעת נתוני דוגמה ראשוניים אם בסיס הנתונים ריק
-        await SeedInitialDataAsync();
+            await SeedInitialDataAsync();
+        }
+        catch
+        {
+            _connection = null;
+            throw;
+        }
+        finally
+        {
+            _initializeGate.Release();
+        }
     }
 
     private async Task SeedInitialDataAsync()
@@ -140,7 +169,7 @@ public class SQLiteDatabaseService : IDatabaseService
     {
         await InitializeAsync();
         return await _connection!.Table<User>()
-                              .Where(u => u.Username.ToLower() == username.ToLower())
+                              .Where(u => u.Username == username)
                               .FirstOrDefaultAsync();
     }
 
@@ -150,7 +179,7 @@ public class SQLiteDatabaseService : IDatabaseService
 
         // מסד הנתונים מחפש שורה שבה גם השם וגם הסיסמה תואמים במדויק
         return await _connection!.Table<User>()
-                                 .Where(u => u.Username.ToLower() == username.ToLower()
+                                 .Where(u => u.Username == username
                                           && u.Password == password)
                                  .FirstOrDefaultAsync();
     }
@@ -161,7 +190,7 @@ public class SQLiteDatabaseService : IDatabaseService
 
         // סופר כמה משתמשים קיימים עם השם הזה (0 או 1)
         var count = await _connection!.Table<User>()
-                                      .Where(u => u.Username.ToLower() == username.ToLower())
+                                      .Where(u => u.Username == username)
                                       .CountAsync();
 
         // אם נמצאה שורה אחת או יותר, מחזיר true (המשתמש קיים)
@@ -198,7 +227,8 @@ public class SQLiteDatabaseService : IDatabaseService
         }
 
         // אם השם פנוי - נשמור את המשתמש החדש
-        var result = await _connection!.InsertAsync(user);
+        user.Role = "Customer";
+        var result = await _connection!.InsertAsync(user, "OR IGNORE");
         return result > 0;
     }
 

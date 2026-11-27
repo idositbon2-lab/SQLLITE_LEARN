@@ -47,8 +47,8 @@
                 </VerticalStackLayout>
 
                 <!-- חיווי טעינה -->
-                <ActivityIndicator IsRunning="{Binding IsBusy}" 
-                                   IsVisible="{Binding IsBusy}" 
+                <ActivityIndicator IsRunning="{Binding IsLoading}" 
+                                   IsVisible="{Binding IsLoading}" 
                                    Color="{StaticResource Primary}"
                                    HeightRequest="30" />
 
@@ -71,5 +71,3 @@
         </Border>
     </Grid>
 </ContentPage>
-    
-    

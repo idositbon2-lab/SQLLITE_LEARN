@@ -36,11 +36,6 @@
                     <Entry Text="{Binding Username, Mode=TwoWay}" Placeholder="בחרו שם משתמש ייחודי..." HeightRequest="45" />
                 </VerticalStackLayout>
 
-                <!-- אימייל -->
-                <VerticalStackLayout Spacing="5">
-                    <Label Text="כתובת אימייל" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
-                    <Entry Text="{Binding Email, Mode=TwoWay}" Placeholder="example@email.com" Keyboard="Email" HeightRequest="45" />
-                </VerticalStackLayout>
 
                 <!-- סיסמה -->
                 <VerticalStackLayout Spacing="5">
@@ -62,10 +57,10 @@
                        HorizontalOptions="Center"
                        IsVisible="{Binding IsPasswordMatch}" />
 
-                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource Primary}" HeightRequest="30" />
+                <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" Color="{StaticResource Primary}" HeightRequest="30" />
 
                 <!-- כפתור רישום המחובר ל-ViewModel -->
-                <Button Text="הרשם וצור חשבון" 
+                <Button Text="אישור וסיום"
                         Command="{Binding RegisterCommand}" 
                         FontAttributes="Bold"
                         CornerRadius="8"
@@ -76,6 +71,3 @@
         </Border>
     </ScrollView>
 </ContentPage>
-    
-    
- 

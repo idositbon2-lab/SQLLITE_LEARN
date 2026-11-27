@@ -1,3 +1,4 @@
+using Models;
 using Services;
 using ViewModels;
 
@@ -24,8 +25,14 @@ namespace Views
 		protected override async void OnAppearing()
 		{
 			base.OnAppearing();
+			if (AppSession.CurrentUser == null)
+			{
+				await Shell.Current.GoToAsync("//WelcomePage");
+				return;
+			}
 			if (BindingContext is MainViewModel viewModel)
 			{
+				viewModel.RefreshPermissions();
 				await viewModel.LoadDataAsync();
 			}
 		}

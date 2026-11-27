@@ -223,6 +223,10 @@ public class MainViewModel : BaseViewModel
 
     #endregion
 
+    public bool CanManage => AppSession.IsAdmin;
+
+    public void RefreshPermissions() => OnPropertyChanged(nameof(CanManage));
+
     public MainViewModel(IDatabaseService databaseService)
     {
         _databaseService = databaseService;
@@ -333,6 +337,7 @@ public class MainViewModel : BaseViewModel
 
     private async Task AddPlaylistAsync()
     {
+        if (!CanManage) return;
         if (string.IsNullOrWhiteSpace(NewPlaylistName)) return;
 
         var playlist = new Playlist
@@ -352,6 +357,7 @@ public class MainViewModel : BaseViewModel
 
     private async Task DeletePlaylistAsync(Playlist? playlist)
     {
+        if (!CanManage) return;
         if (playlist == null) return;
 
         bool confirm = await ShowConfirmAsync(
@@ -374,6 +380,7 @@ public class MainViewModel : BaseViewModel
 
     private async Task AddVideoAsync()
     {
+        if (!CanManage) return;
         if (SelectedPlaylist == null || string.IsNullOrWhiteSpace(NewVideoTitle) || string.IsNullOrWhiteSpace(NewVideoUrl))
             return;
 
@@ -403,6 +410,7 @@ public class MainViewModel : BaseViewModel
 
     private async Task DeleteVideoAsync(VideoItem? video)
     {
+        if (!CanManage) return;
         if (video == null) return;
 
         await _databaseService.DeleteVideoAsync(video);
@@ -412,6 +420,7 @@ public class MainViewModel : BaseViewModel
 
     private async Task ToggleWatchedAsync(VideoItem? video)
     {
+        if (!CanManage) return;
         if (video == null) return;
 
         await _databaseService.ToggleWatchedAsync(video);
@@ -471,4 +480,3 @@ public class MainViewModel : BaseViewModel
     //#endregion
 
 }
-

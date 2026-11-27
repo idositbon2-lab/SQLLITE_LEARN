@@ -1,4 +1,4 @@
-﻿using Models;
+using Models;
 using Views;
 
 namespace MauiSkillTester
@@ -11,7 +11,16 @@ namespace MauiSkillTester
             // 2. רק לאחר מכן לרשום את הנתיבים:
             Routing.RegisterRoute("LoginPage", typeof(LoginPage));
             Routing.RegisterRoute("RegisterPage", typeof(RegisterPage));
-            Routing.RegisterRoute("MainPage", typeof(MainPage));
+        }
+
+        protected override void OnNavigating(ShellNavigatingEventArgs args)
+        {
+            base.OnNavigating(args);
+            if (AppSession.CurrentUser == null && args.CanCancel &&
+                args.Target.Location.OriginalString.Split('/').Contains("MainPage"))
+            {
+                args.Cancel();
+            }
         }
 
         /// <summary>
